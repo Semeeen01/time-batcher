@@ -1,0 +1,19 @@
+:root {
+  --bg: #080B08;
+  --card: #151D10;
+  --neon: #B8FF00;
+  --text-secondary: #A3B18B;
+  --text-primary: #FFFFFF;
+  --font-digital: var(--font-orbitron), "Orbitron", "Arial Narrow", sans-serif;
+  --font-ui: var(--font-rajdhani), "Rajdhani", "Segoe UI", sans-serif;
+}
+
+* { box-sizing: border-box; }
+html { min-height: 100%; background: var(--bg); }
+body { min-height: 100vh; margin: 0; color: var(--text-primary); background: var(--bg); font-family: var(--font-ui); }
+button, a { font: inherit; }
+::selection { color: var(--bg); background: var(--neon); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}

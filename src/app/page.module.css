@@ -1,0 +1,55 @@
+.shell { position: relative; isolation: isolate; display: flex; min-height: 100svh; flex-direction: column; overflow: hidden; padding: clamp(22px, 4.2vw, 64px) clamp(20px, 7.5vw, 120px) clamp(18px, 3vw, 42px); background: radial-gradient(ellipse at 82% 19%, rgba(89, 124, 20, .11), transparent 35%), radial-gradient(ellipse at 12% 84%, rgba(75, 116, 23, .10), transparent 38%), var(--bg); }
+.ambient { position: absolute; z-index: -1; top: 10%; left: 50%; width: 80vw; height: 70vh; transform: translateX(-50%); pointer-events: none; background: radial-gradient(ellipse, rgba(184,255,0,.045), transparent 65%); filter: blur(25px); }
+.grid { position: absolute; z-index: -1; inset: 0; opacity: .12; pointer-events: none; background-image: linear-gradient(rgba(184,255,0,.075) 1px, transparent 1px), linear-gradient(90deg, rgba(184,255,0,.075) 1px, transparent 1px); background-size: 64px 64px; mask-image: linear-gradient(to bottom, black, transparent 78%); }
+.header { display: flex; align-items: center; justify-content: space-between; width: 100%; max-width: 1600px; margin: 0 auto; }
+.brand { display: inline-flex; align-items: center; gap: 12px; color: var(--text-primary); font: 700 clamp(15px, 1.35vw, 20px)/1 var(--font-digital); letter-spacing: .13em; text-decoration: none; }
+.brandMark { display: grid; width: 33px; height: 33px; place-items: center; border: 1px solid rgba(184,255,0,.65); color: var(--neon); font-size: 14px; clip-path: polygon(0 0, 78% 0, 100% 22%, 100% 100%, 22% 100%, 0 78%); box-shadow: 0 0 15px rgba(184,255,0,.2); }
+.brandAccent { color: var(--neon); }
+.system { display: flex; align-items: center; gap: 10px; color: var(--text-secondary); font: 600 clamp(11px, .85vw, 13px)/1 var(--font-digital); letter-spacing: .1em; }
+.systemDot, .statusDot { width: 7px; height: 7px; flex: 0 0 auto; border-radius: 50%; background: var(--neon); box-shadow: 0 0 10px var(--neon); }
+.dashboard { display: grid; grid-template-columns: minmax(270px, .78fr) minmax(0, 1.65fr); gap: clamp(16px, 2.1vw, 32px); width: 100%; max-width: 1600px; margin: auto; padding: clamp(48px, 8vh, 100px) 0; }
+.panel { position: relative; overflow: hidden; border: 1px solid rgba(184,255,0,.20); background: linear-gradient(145deg, rgba(21,29,16,.96), rgba(12,17,10,.96)); box-shadow: 0 20px 70px rgba(0,0,0,.30), inset 0 1px 0 rgba(255,255,255,.035), 0 0 26px rgba(184,255,0,.025); }
+.panel::before { position: absolute; top: 0; left: 0; width: 68px; height: 2px; content: ""; background: var(--neon); box-shadow: 0 0 12px rgba(184,255,0,.65); }
+.panel::after { position: absolute; right: 0; bottom: 0; width: 35px; height: 35px; content: ""; border-right: 1px solid rgba(184,255,0,.35); border-bottom: 1px solid rgba(184,255,0,.35); }
+.clockPanel { display: flex; min-height: clamp(320px, 35vw, 440px); flex-direction: column; justify-content: center; padding: clamp(25px, 3vw, 44px); }
+.panelLabel { display: flex; align-items: center; gap: 10px; color: var(--text-secondary); font: 600 clamp(11px, .9vw, 14px)/1 var(--font-digital); letter-spacing: .13em; }
+.labelMark { width: 5px; height: 5px; background: var(--neon); box-shadow: 0 0 8px var(--neon); }
+.clock { display: flex; align-items: baseline; gap: clamp(8px, 1vw, 15px); margin-top: clamp(32px, 4.8vw, 68px); color: var(--text-primary); font: 600 clamp(36px, 5.15vw, 76px)/1.08 var(--font-digital); letter-spacing: -.06em; text-shadow: 0 0 24px rgba(184,255,0,.09); white-space: nowrap; }
+.seconds { color: var(--neon); }
+.ampm { color: var(--neon); font-size: clamp(13px, 1.4vw, 20px); letter-spacing: .04em; }
+.date { margin: 17px 0 0; color: var(--text-secondary); font-size: clamp(17px, 1.55vw, 23px); font-weight: 500; letter-spacing: .04em; }
+.clockRule { display: flex; align-items: center; gap: 11px; margin-top: auto; padding-top: clamp(40px, 5vw, 72px); color: rgba(163,177,139,.58); font: 500 10px/1 var(--font-digital); letter-spacing: .12em; }
+.clockRule span { height: 1px; flex: 1; background: rgba(163,177,139,.15); }
+.batchPanel { display: flex; min-height: clamp(320px, 35vw, 440px); flex-direction: column; padding: clamp(25px, 3.2vw, 48px) clamp(25px, 4vw, 60px); }
+.batchTop { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.status { display: inline-flex; align-items: center; gap: 8px; padding: 8px 11px; border: 1px solid rgba(184,255,0,.28); color: var(--neon); font: 600 10px/1 var(--font-digital); letter-spacing: .08em; white-space: nowrap; }
+.statusDot { width: 6px; height: 6px; }
+.statusLive .statusDot { animation: pulse 1.8s ease-in-out infinite; }
+.statusIdle { color: var(--text-secondary); border-color: rgba(163,177,139,.22); }
+.statusIdle .statusDot { background: var(--text-secondary); box-shadow: none; }
+.batchTitleWrap { margin-top: clamp(36px, 5vh, 58px); }
+.eyebrow, .metricLabel { margin: 0; color: var(--text-secondary); font: 600 11px/1.3 var(--font-digital); letter-spacing: .13em; }
+.batchName { margin: 8px 0 0; color: var(--text-primary); font: 700 clamp(31px, 4.2vw, 62px)/1.12 var(--font-ui); letter-spacing: .015em; }
+.window { margin: 8px 0 0; color: var(--neon); font: 600 clamp(15px, 1.55vw, 22px)/1.2 var(--font-digital); letter-spacing: .04em; }
+.window span { padding: 0 5px; color: rgba(163,177,139,.6); }
+.metrics { display: flex; align-items: end; justify-content: space-between; gap: 20px; margin-top: auto; padding-top: 34px; }
+.countdown { margin: 9px 0 0; color: var(--text-primary); font: 600 clamp(29px, 3.25vw, 48px)/1 var(--font-digital); letter-spacing: .015em; font-variant-numeric: tabular-nums; text-shadow: 0 0 18px rgba(184,255,0,.10); }
+.progressMetric { text-align: right; }
+.progressValue { margin: 9px 0 0; color: var(--neon); font: 600 clamp(25px, 2.8vw, 40px)/1 var(--font-digital); }
+.progressValue span { padding-left: 3px; font-size: .55em; }
+.progressArea { margin-top: 24px; }
+.progressTrack { height: 8px; overflow: hidden; border: 1px solid rgba(184,255,0,.19); background: rgba(4,7,4,.78); }
+.progressFill { position: relative; height: 100%; background: linear-gradient(90deg, #84bd00, var(--neon)); box-shadow: 0 0 14px rgba(184,255,0,.55); transition: width .2s linear; }
+.progressFill::after { position: absolute; top: 0; right: 0; width: 2px; height: 100%; content: ""; background: #edffbd; box-shadow: 0 0 9px var(--neon); }
+.progressScale { display: flex; justify-content: space-between; margin-top: 9px; color: rgba(163,177,139,.56); font: 500 9px/1 var(--font-digital); letter-spacing: .1em; }
+.footer { display: flex; align-items: center; justify-content: center; gap: 15px; color: rgba(163,177,139,.62); font: 500 10px/1.5 var(--font-digital); letter-spacing: .11em; text-align: center; }
+.footer span { width: min(9vw, 100px); height: 1px; background: linear-gradient(90deg, transparent, rgba(184,255,0,.3)); }
+.footer span:last-child { transform: rotate(180deg); }
+.footer b { color: var(--neon); font-weight: 400; }
+.loading { margin: auto; color: var(--text-secondary); font: 600 14px var(--font-digital); letter-spacing: .15em; }
+.loading span { color: var(--neon); }
+@keyframes pulse { 0%, 100% { opacity: 1; box-shadow: 0 0 10px var(--neon); } 50% { opacity: .48; box-shadow: 0 0 3px var(--neon); } }
+
+@media (min-width: 1700px) { .dashboard { grid-template-columns: minmax(360px, .78fr) minmax(0, 1.65fr); } .clockPanel, .batchPanel { min-height: min(46vh, 560px); } }
+@media (max-width: 760px) { .shell { min-height: 100svh; padding: 24px 20px 22px; } .dashboard { grid-template-columns: 1fr; gap: 15px; padding: clamp(36px, 8vh, 64px) 0; } .clockPanel { min-height: 225px; padding: 25px; } .clock { margin-top: 30px; font-size: clamp(43px, 11vw, 68px); } .date { margin-top: 10px; } .clockRule { padding-top: 23px; } .batchPanel { min-height: 350px; padding: 25px; } .batchTitleWrap { margin-top: 37px; } .metrics { padding-top: 38px; } .footer { font-size: 8px; gap: 8px; } .footer span { width: 7vw; } }
+@media (max-width: 390px) { .system { font-size: 9px; gap: 6px; } .brand { gap: 8px; font-size: 13px; } .brandMark { width: 29px; height: 29px; } .batchTop { align-items: flex-start; flex-direction: column; } .batchPanel { min-height: 375px; } .countdown { font-size: 27px; } .progressValue { font-size: 29px; } }

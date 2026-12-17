@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Batch Time Controller</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;800&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="bg-glow bg-glow-1" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-2" aria-hidden="true"></div>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <main class="app">
+    <header class="top-bar">
+      <div class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span class="brand-text">BATCH<span class="brand-accent">CTRL</span></span>
+      </div>
+      <div class="system-tag">SYSTEM ONLINE</div>
+    </header>
+
+    <section class="dashboard" aria-label="Batch Time Controller Dashboard">
+      <div class="panel panel-time">
+        <p class="label">CURRENT REAL TIME</p>
+        <div class="clock-wrap">
+          <div class="clock" id="clock">
+            <span id="clockTime">00:00:00</span>
+            <span class="clock-ampm" id="clockAmPm">AM</span>
+          </div>
+        </div>
+        <p class="date-line" id="dateLine">—</p>
+      </div>
+
+      <div class="panel panel-batch">
+        <div class="panel-head">
+          <p class="label">CURRENT BATCH</p>
+          <span class="status-pill" id="statusPill">
+            <span class="status-dot" id="statusDot" aria-hidden="true"></span>
+            <span id="statusText">—</span>
+          </span>
+        </div>
+
+        <h1 class="batch-name" id="batchName">—</h1>
+        <p class="batch-window" id="batchWindow">—</p>
+
+        <div class="meta-row">
+          <div class="meta-block">
+            <span class="meta-label">REMAINING</span>
+            <span class="meta-value" id="remainingTime">--:--:--</span>
+          </div>
+          <div class="meta-block meta-block-right">
+            <span class="meta-label">PROGRESS</span>
+            <span class="meta-value" id="progressValue">0%</span>
+          </div>
+        </div>
+
+        <div class="progress-wrap" aria-label="Batch completion progress">
+          <div class="progress-track">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer-note">
+      <span class="footer-line" aria-hidden="true"></span>
+      <span class="footer-text">AUTO-SYNC ENABLED • LOCAL SYSTEM TIME</span>
+      <span class="footer-line" aria-hidden="true"></span>
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
